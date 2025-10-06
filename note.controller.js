@@ -45,7 +45,14 @@ const newNotes=notes.filter(item=> item.id !==id)
     await fs.writeFile(notesPath, JSON.stringify(newNotes))
 
 }
+async function refactNotes(id,title) {
+    const notes = await getNotes()
+    const nameDelete = notes.findIndex(item => item.id === id)
+        notes[nameDelete].title = title
+    await fs.writeFile(notesPath, JSON.stringify(notes))
+
+}
 
 module.exports ={
-    addNote, printNotes, removeNotes
+    addNote, getNotes,removeNotes,refactNotes
 }
